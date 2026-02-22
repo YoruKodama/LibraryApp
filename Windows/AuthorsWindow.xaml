@@ -1,0 +1,57 @@
+<Window x:Class="LibraryApp.Windows.AuthorsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление авторами" Height="500" Width="600"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DataGrid Grid.Row="0" x:Name="AuthorsGrid" AutoGenerateColumns="False"
+                  IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False" Margin="0,0,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="40"/>
+                <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}" Width="*"/>
+                <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" Width="*"/>
+                <DataGridTextColumn Header="Дата рождения" Binding="{Binding BirthDate, StringFormat=dd.MM.yyyy}" Width="120"/>
+                <DataGridTextColumn Header="Страна" Binding="{Binding Country}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Форма добавления/редактирования -->
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Имя:" Margin="0,0,5,2"/>
+            <TextBox Grid.Row="1" Grid.Column="0" x:Name="FirstNameBox" Margin="0,0,5,0"/>
+
+            <TextBlock Grid.Row="0" Grid.Column="1" Text="Фамилия:" Margin="5,0,5,2"/>
+            <TextBox Grid.Row="1" Grid.Column="1" x:Name="LastNameBox" Margin="5,0,5,0"/>
+
+            <TextBlock Grid.Row="0" Grid.Column="2" Text="Дата рождения:" Margin="5,0,5,2"/>
+            <DatePicker Grid.Row="1" Grid.Column="2" x:Name="BirthDatePicker" Margin="5,0,5,0"/>
+
+            <TextBlock Grid.Row="0" Grid.Column="3" Text="Страна:" Margin="5,0,0,2"/>
+            <TextBox Grid.Row="1" Grid.Column="3" x:Name="CountryBox" Margin="5,0,0,0"/>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+            <Button Content="Добавить" Click="Add_Click" Padding="15,5" Margin="0,0,10,0"/>
+            <Button Content="Обновить" Click="Update_Click" Padding="15,5" Margin="0,0,10,0"/>
+            <Button Content="Удалить" Click="Delete_Click" Padding="15,5" Margin="0,0,10,0"/>
+            <Button Content="Очистить поля" Click="Clear_Click" Padding="15,5"/>
+        </StackPanel>
+    </Grid>
+</Window>
